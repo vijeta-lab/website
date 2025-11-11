@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover IT Labs | From Idea to MVP to Scale</title>
+    <meta name="description" content="Your strategic partner from idea to MVP to scale. We eliminate waste, validate assumptions, and build products designed for exponential growth.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css">
+    <style>
+        /* Enhanced Typography */
+        :root {
+            --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+        }
+
+        /* Modern Header with Better Logo */
+        .header {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-white-10);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Enhanced Hero */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at 30% 20%, rgba(129, 74, 200, 0.15), transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(223, 122, 254, 0.1), transparent 50%);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.375rem;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* Improved Journey Section */
+        .journey-section {
+            padding: 8rem 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(129, 74, 200, 0.05) 50%, transparent 100%);
+        }
+
+        .section-title-modern {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle-modern {
+            font-size: 1.25rem;
+            text-align: center;
+            color: var(--color-text-muted);
+            margin-bottom: 4rem;
+        }
+
+        /* Modern Journey Cards */
+        .journey-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .journey-item {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-white-10);
+            border-radius: 1.5rem;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .journey-item.shrinking {
+            transform: scale(0.4) translateY(-100vh);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .journey-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(129, 74, 200, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .journey-item:hover {
+            transform: translateY(-8px);
+            border-color: var(--color-primary);
+            box-shadow: 0 20px 40px rgba(129, 74, 200, 0.2);
+        }
+
+        .journey-item:hover::before {
+            opacity: 1;
+        }
+
+        .journey-number {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .journey-number.strategy-number {
+            position: relative;
+            font-size: 3rem;
+        }
+
+        .journey-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(129, 74, 200, 0.1), rgba(223, 122, 254, 0.1));
+            border-radius: 20px;
+            transition: all 0.4s;
+        }
+
+        .journey-item:hover .journey-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: linear-gradient(135deg, rgba(129, 74, 200, 0.2), rgba(223, 122, 254, 0.2));
+        }
+
+        .journey-icon svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(129, 74, 200, 0.1), rgba(223, 122, 254, 0.1));
+            border-radius: 15px;
+        }
+
+        .feature-icon svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .journey-item-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .journey-item-desc {
+            font-size: 0.9375rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        /* Sticky Navigation Bar */
+        .sticky-nav {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-white-10);
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sticky-nav.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .sticky-nav.sliding-up {
+            animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .sticky-nav.sliding-down {
+            animation: slideDown 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 1.25rem 1rem;
+            text-decoration: none;
+            position: relative;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-item-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-item-number {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-muted);
+            transition: all 0.3s;
+        }
+
+        .nav-item-number.strategy-number {
+            position: relative;
+            font-size: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-item-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover .nav-item-number,
+        .nav-item:hover .nav-item-label {
+            color: var(--color-text-primary);
+        }
+
+        .nav-item.active {
+            border-bottom-color: var(--color-primary);
+        }
+
+        .nav-item.active .nav-item-number {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-item.active .nav-item-label {
+            color: var(--color-primary);
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 6rem 0;
+            scroll-margin-top: 200px;
+        }
+
+        .content-section-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Enhanced Cards */
+        .modern-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-white-10);
+            border-radius: 1.25rem;
+            padding: 2.5rem;
+            transition: all 0.3s;
+        }
+
+        .modern-card:hover {
+            border-color: var(--color-white-50);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modern-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Enhanced Table */
+        .modern-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--color-bg-card);
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid var(--color-white-10);
+            margin-top: 2rem;
+        }
+
+        .modern-table thead th {
+            background: linear-gradient(135deg, rgba(129, 74, 200, 0.15), rgba(223, 122, 254, 0.1));
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            font-family: var(--font-display);
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-primary);
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        .modern-table thead th:first-child {
+            padding-left: 2rem;
+        }
+
+        .modern-table thead th:last-child {
+            padding-right: 2rem;
+        }
+
+        .modern-table tbody td {
+            padding: 1.5rem;
+            border-top: 1px solid var(--color-white-10);
+            color: var(--color-text-muted);
+            line-height: 1.7;
+            vertical-align: top;
+        }
+
+        .modern-table tbody td:first-child {
+            padding-left: 2rem;
+            color: var(--color-text-primary);
+        }
+
+        .modern-table tbody td:last-child {
+            padding-right: 2rem;
+        }
+
+        .modern-table tbody td strong {
+            color: var(--color-text-primary);
+            font-weight: 600;
+        }
+
+        .modern-table tbody tr {
+            transition: background 0.2s;
+        }
+
+        .modern-table tbody tr:hover {
+            background: var(--color-white-05);
+        }
+
+        .modern-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* CTA Section */
+        .cta-modern {
+            padding: 5rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border-radius: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-modern::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.1), transparent 70%);
+        }
+
+        .cta-modern h2 {
+            font-family: var(--font-display);
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .cta-modern p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .journey-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title-modern {
+                font-size: 2rem;
+            }
+
+            .journey-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-item-label {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Modern Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#814ac8;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#df7afe;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="40" height="40" rx="10" fill="url(#logoGradient)"/>
+                        <path d="M12 20C12 15.5817 15.5817 12 20 12C24.4183 12 28 15.5817 28 20C28 24.4183 24.4183 28 20 28" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M20 16V24M16 20H24" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <span>Discover IT Labs</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav" id="stickyNav">
+        <div class="nav-container">
+            <a href="#strategy" class="nav-item" data-section="strategy">
+                <div class="nav-item-content">
+                    <div class="nav-item-number strategy-number">◆</div>
+                    <div class="nav-item-label">Strategy</div>
+                </div>
+            </a>
+            <a href="#phase1" class="nav-item" data-section="phase1">
+                <div class="nav-item-content">
+                    <div class="nav-item-number">01</div>
+                    <div class="nav-item-label">Validation</div>
+                </div>
+            </a>
+            <a href="#phase2" class="nav-item" data-section="phase2">
+                <div class="nav-item-content">
+                    <div class="nav-item-number">02</div>
+                    <div class="nav-item-label">Execution</div>
+                </div>
+            </a>
+            <a href="#scale" class="nav-item" data-section="scale">
+                <div class="nav-item-content">
+                    <div class="nav-item-number">03</div>
+                    <div class="nav-item-label">Scale</div>
+                </div>
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Enhanced Hero -->
+        <section class="hero">
+            <div class="hero-content container">
+                <h1 class="hero-title">
+                    The Measured Path<br>to <span class="highlight">Market Success</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Transform your vision into reality with our proven methodology.<br>
+                    From idea validation to MVP launch to exponential scale.
+                </p>
+                <div class="hero-cta">
+                    <a href="#journey" class="btn btn-primary btn-large">
+                        Start Your Journey
+                    </a>
+                    <a href="mailto:info@discoveritlabs.com" class="btn btn-secondary btn-large">
+                        Schedule Consultation
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey Overview -->
+        <section class="journey-section" id="journey">
+            <div class="container">
+                <h2 class="section-title-modern">Your Four-Phase Journey</h2>
+                <p class="section-subtitle-modern">
+                    A systematic approach to building successful products
+                </p>
+
+                <div class="journey-grid">
+                    <a href="#strategy" class="journey-item">
+                        <div class="journey-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 17L12 22L22 17" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 12L12 17L22 12" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs>
+                                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#814ac8"/>
+                                        <stop offset="100%" style="stop-color:#df7afe"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="journey-number strategy-number">◆</div>
+                        <h3 class="journey-item-title">Strategy</h3>
+                        <p class="journey-item-desc">
+                            Partnership & Foundation building for long-term success
+                        </p>
+                    </a>
+
+                    <a href="#phase1" class="journey-item">
+                        <div class="journey-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 11L12 14L22 4" stroke="url(#grad2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="url(#grad2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs>
+                                    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#814ac8"/>
+                                        <stop offset="100%" style="stop-color:#df7afe"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="journey-number">01</div>
+                        <h3 class="journey-item-title">Validation</h3>
+                        <p class="journey-item-desc">
+                            Idea validation & lean definition before any code is written
+                        </p>
+                    </a>
+
+                    <a href="#phase2" class="journey-item">
+                        <div class="journey-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="url(#grad3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs>
+                                    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#814ac8"/>
+                                        <stop offset="100%" style="stop-color:#df7afe"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="journey-number">02</div>
+                        <h3 class="journey-item-title">Execution</h3>
+                        <p class="journey-item-desc">
+                            MVP development & deployment with agile methodology
+                        </p>
+                    </a>
+
+                    <a href="#scale" class="journey-item">
+                        <div class="journey-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2V22M19 5L12 12L5 5" stroke="url(#grad4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 22L5 19M12 22L19 19" stroke="url(#grad4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="2" r="1.5" fill="url(#grad4)"/>
+                                <defs>
+                                    <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#814ac8"/>
+                                        <stop offset="100%" style="stop-color:#df7afe"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="journey-number">03</div>
+                        <h3 class="journey-item-title">Scale</h3>
+                        <p class="journey-item-desc">
+                            Growth readiness & data-driven roadmap for Series A
+                        </p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategy Section -->
+        <section id="strategy" class="content-section">
+            <div class="container">
+                <h2 class="content-section-title">Strategic Partnership & Foundation</h2>
+                <p class="section-subtitle-modern">
+                    Engineering discipline and speed that separates success from stagnation
+                </p>
+
+                <div class="content-grid">
+                    <div class="modern-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="url(#foundationGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs>
+                                    <linearGradient id="foundationGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#814ac8"/>
+                                        <stop offset="100%" style="stop-color:#df7afe"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h3>The Zero-Risk Foundation</h3>
+                        <p>The difference between a successful startup and a stalled project is <strong>engineering discipline and speed</strong>. Founders often waste capital on V1 products that are either feature-bloated or technically unstable.</p>
+                        <p>We architect your market entry to eliminate waste, validate assumptions, and build your product on a foundational infrastructure designed for exponential growth.</p>
+
+                        <h4 style="color: var(--color-text-primary); border-bottom: 1px solid var(--color-white-10); padding-bottom: 0.5rem; margin-top: 2rem; margin-bottom: 1rem;">Beyond Development: Strategic Partnership</h4>
+                        <p style="margin-bottom: 0.75rem;"><span style="color: var(--color-primary);">»</span> <strong>Strategic Advisory:</strong> We provide <strong>Fractional CTO/CIO services</strong> to help founders shape their long-term technology vision, manage technical risk, and align engineering investments with fundraising milestones.</p>
+                    </div>
+
+                    <div class="modern-card card-accent">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="url(#hybridGrad)" stroke-width="2"/>
+                                <path d="M2 12H22M12 2C14.5 4.5 16 8 16 12C16 16 14.5 19.5 12 22M12 2C9.5 4.5 8 8 8 12C8 16 9.5 19.5 12 22" stroke="url(#hybridGrad)" stroke-width="2" stroke-linecap="round"/>
+                                <defs>
+                                    <linearGradient id="hybridGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#814ac8"/>
+                                        <stop offset="100%" style="stop-color:#df7afe"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h3>Hybrid Team Advantage</h3>
+                        <p>Our integrated <strong>US/India development team model</strong> provides a unique edge for speed and quality:</p>
+                        <p style="margin-bottom: 0.75rem;"><span style="color: var(--color-secondary);">✓</span> <strong>24/7 Velocity:</strong> Ensures continuous development for rapid iteration and faster time-to-market.</p>
+                        <p style="margin-bottom: 0.75rem;"><span style="color: var(--color-secondary);">✓</span> <strong>Architectural Rigor:</strong> Senior, nearshore product leadership maintains high-quality and compliant code.</p>
+                        <p style="margin-bottom: 0.75rem;"><span style="color: var(--color-secondary);">✓</span> <strong>Cost Advantage:</strong> Leveraging offshore development resources provides a <strong>significant cost reduction</strong>, maximizing your budget efficiency throughout all phases.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 1 -->
+        <section id="phase1" class="content-section">
+            <div class="container">
+                <h2 class="content-section-title">Phase 1: Idea Validation & Lean Definition</h2>
+                <p class="section-subtitle-modern">
+                    Before any code is written, we define the absolute <strong>Minimum Viable Product (MVP)</strong> required to secure product-market fit using a transparent, <strong>agile methodology</strong>.
+                </p>
+
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Challenge for Founders</th>
+                            <th style="width: 45%;">Our Strategic Deliverable</th>
+                            <th style="width: 30%;">Key Outcomes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Unvalidated Assumptions</strong> (Product Discovery)</td>
+                            <td><strong>Core Hypothesis & Product Scope Document:</strong> We distill your vision into a single, testable problem statement and define the core user journey required to validate market fit.</td>
+                            <td>Single, measurable business objective validated for market need; clear definition of user acceptance criteria.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Defining Technical Architecture</strong></td>
+                            <td><strong>Scalability and Architecture Blueprint:</strong> We define the target cloud infrastructure (e.g., <strong>AWS, Azure, GCP</strong>) and optimal tech stack (e.g., <strong>Python, Node.js, Go, Java</strong>; modern <strong>React, Angular, Vue.js</strong>) required for future scale.</td>
+                            <td>Defined APIs, database schema, and cost projection for MVP and V2 scale, <strong>eliminating technical debt</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Identifying AI Opportunities</strong></td>
+                            <td><strong>Intelligence Strategy Roadmap:</strong> We assess early product use cases for future AI/ML integration (e.g., personalized search, behavioral scoring) and ensure the <strong>data architecture is prepared to ingest and process training data</strong>.</td>
+                            <td>System is <strong>"AI-ready"</strong> with zero rework needed to introduce advanced features post-MVP launch.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Feature Creep Management</strong></td>
+                            <td><strong>MVP Feature Matrix (MoSCoW):</strong> Prioritize features into <em>Must-Have</em> (the core value) and <em>Should-Have</em> (post-MVP). We execute strictly on the <em>Must-Have</em> set.</td>
+                            <td>A focused, de-risked scope that minimizes V1 development cost and time-to-market.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UI/UX Core Mapping</strong></td>
+                            <td><strong>High-Fidelity Wireframes and User Flow Maps:</strong> Visual mapping of the critical path user journey to ensure intuitive function <em>before</em> development begins.</td>
+                            <td>User flow validation and foundational design for the MVP demo.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Phase 2 -->
+        <section id="phase2" class="content-section">
+            <div class="container">
+                <h2 class="content-section-title">Phase 2: MVP Execution & Deployment</h2>
+                <p class="section-subtitle-modern">
+                    Once the blueprint is approved, we move into <strong>Agile development sprints</strong>, deploying working software in short cycles to get feedback faster. This <strong>iterative methodology</strong> avoids the pitfalls of a waterfall approach.
+                </p>
+
+                <div class="content-grid">
+                    <div class="modern-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="3" width="7" height="7" rx="1" stroke="url(#pillarsGrad)" stroke-width="2"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1" stroke="url(#pillarsGrad)" stroke-width="2"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1" stroke="url(#pillarsGrad)" stroke-width="2"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1" stroke="url(#pillarsGrad)" stroke-width="2"/>
+                                <defs>
+                                    <linearGradient id="pillarsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#814ac8"/>
+                                        <stop offset="100%" style="stop-color:#df7afe"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h3>MVP Development Pillars</h3>
+                        <p style="margin-bottom: 1.5rem;"><span style="color: var(--color-primary); font-weight: 700;">1.</span> <strong>Architecture for Intelligence:</strong> We design the data pipelines and microservice infrastructure during the MVP phase to be <strong>ingestion-ready</strong>, ensuring zero rework when pivoting to sophisticated AI (predictive scoring, recommendation engines).</p>
+
+                        <p style="margin-bottom: 1.5rem;"><span style="color: var(--color-primary); font-weight: 700;">2.</span> <strong>Backend Integrity:</strong> Utilizing high-performance frameworks (e.g., <strong>Python/FastAPI, Go, Spring Boot</strong>) and modern database solutions (e.g., <strong>PostgreSQL, DynamoDB</strong>), ensuring horizontal scaling capability from day one.</p>
+
+                        <p style="margin-bottom: 1.5rem;"><span style="color: var(--color-primary); font-weight: 700;">3.</span> <strong>API-First Approach:</strong> Front-end and back-end are decoupled via RESTful or GraphQL APIs, allowing for rapid iteration and simple integration with mobile or third-party platforms.</p>
+
+                        <p style="margin-bottom: 1.5rem;"><span style="color: var(--color-primary); font-weight: 700;">4.</span> <strong>Basic UX/UI for Demo Readiness:</strong> We design and implement a simple, professional user interface sufficient for founders to confidently demo the core functionality to <strong>investors and stakeholders</strong>.</p>
+
+                        <p style="margin-bottom: 0;"><span style="color: var(--color-primary); font-weight: 700;">5.</span> <strong>CI/CD Pipeline:</strong> Automated deployment (e.g., using <strong>Kubernetes, Azure Functions</strong>) is non-negotiable for rapid Build-Measure-Learn cycles.</p>
+                    </div>
+
+                    <div class="modern-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 16V8C21 6.89543 20.1046 6 19 6H5C3.89543 6 3 6.89543 3 8V16C3 17.1046 3.89543 18 5 18H19C20.1046 18 21 17.1046 21 16Z" stroke="url(#buildGrad)" stroke-width="2"/>
+                                <path d="M3 10H21M7 14H7.01M11 14H11.01" stroke="url(#buildGrad)" stroke-width="2" stroke-linecap="round"/>
+                                <defs>
+                                    <linearGradient id="buildGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#814ac8"/>
+                                        <stop offset="100%" style="stop-color:#df7afe"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <h3>What We Build</h3>
+                        <p style="margin-bottom: 2rem;">The MVP is the smallest possible product that delivers measurable value and is hosted on a professional cloud architecture. <strong>It is not a prototype; it is the first commercially viable, demonstrable version of your product.</strong></p>
+
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div style="padding: 1rem; background: linear-gradient(135deg, rgba(129, 74, 200, 0.1), rgba(223, 122, 254, 0.05)); border-left: 3px solid var(--color-primary); border-radius: 0.5rem;">
+                                <p style="margin: 0; font-weight: 600;">Product: Fully functional core features.</p>
+                            </div>
+                            <div style="padding: 1rem; background: linear-gradient(135deg, rgba(129, 74, 200, 0.1), rgba(223, 122, 254, 0.05)); border-left: 3px solid var(--color-primary); border-radius: 0.5rem;">
+                                <p style="margin: 0; font-weight: 600;">Infrastructure: Cloud environment (AWS/Azure/GCP) ready for scale.</p>
+                            </div>
+                            <div style="padding: 1rem; background: linear-gradient(135deg, rgba(129, 74, 200, 0.1), rgba(223, 122, 254, 0.05)); border-left: 3px solid var(--color-primary); border-radius: 0.5rem;">
+                                <p style="margin: 0; font-weight: 600;">Code: Clean, well-tested, and fully owned by you (Full IP Ownership).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 3 -->
+        <section id="scale" class="content-section">
+            <div class="container">
+                <h2 class="content-section-title">Phase 3: Scale Readiness & Data-Driven Roadmap</h2>
+                <p class="section-subtitle-modern">
+                    The MVP launch is the <em>beginning</em> of your growth. This phase ensures your product is ready to capture and retain customers while providing the data required to guide your Series A roadmap.
+                </p>
+
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Focus Area</th>
+                            <th style="width: 45%;">Deliverable and Value Proposition</th>
+                            <th style="width: 30%;">Impact on Startup Growth</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Metrics & Feedback Loop</strong></td>
+                            <td><strong>Analytics Integration:</strong> Integrate core tools (e.g., Mixpanel) and establish KPIs to monitor user acquisition, retention, and feature usage.</td>
+                            <td>Provides <strong>quantitative data</strong> required for investor pitches and strategic pivots.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>System Resilience</strong></td>
+                            <td><strong>Operational Monitoring & Logging:</strong> Implement infrastructure monitoring (e.g., Prometheus) and centralized logging to ensure immediate detection of performance bottlenecks and downtime.</td>
+                            <td><strong>Guarantees stability</strong> during rapid user growth and reduces technical maintenance burden.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Compliance & Security</strong></td>
+                            <td><strong>Initial Security Audit:</strong> Review code and infrastructure against security best practices (e.g., OWASP Top 10) and ensure data handling aligns with relevant standards.</td>
+                            <td>Protects your customer data and <strong>prevents costly security issues</strong> that can halt fundraising.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Handover & Documentation</strong></td>
+                            <td><strong>Full IP Ownership and Knowledge Transfer:</strong> Deliver clean, well-documented source code and comprehensive technical documentation for your internal team or future hires.</td>
+                            <td>Ensures you retain <strong>full control and portability</strong> of your product as you staff your own engineering team.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section">
+            <div class="container">
+                <div class="cta-modern">
+                    <h2>Ready to Build Your Future?</h2>
+                    <p>
+                        We turn validated concepts into scalable, data-driven software products.<br>
+                        Let's transform your vision into reality.
+                    </p>
+                    <a href="mailto:info@discoveritlabs.com" class="btn btn-large" style="background: white; color: var(--color-primary);">
+                        Schedule Strategic Session
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-brand">Discover IT Labs</p>
+            <p class="footer-contact">info@discoveritlabs.com | www.discoveritlabs.com</p>
+            <p class="footer-tagline">The Measured Path to Market: Idea, MVP, Scale.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky Navigation with Phase Card Animation
+        const stickyNav = document.getElementById('stickyNav');
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('section[id]');
+        const journeySection = document.getElementById('journey');
+        const journeyItems = document.querySelectorAll('.journey-item');
+
+        let ticking = false;
+        let lastScrollY = 0;
+        let isNavVisible = false;
+        let animationInProgress = false;
+
+        function updateNav() {
+            const scrollY = window.scrollY;
+            const scrollDirection = scrollY > lastScrollY ? 'down' : 'up';
+
+            // Show nav after journey section
+            if (journeySection) {
+                const triggerPoint = journeySection.offsetTop + journeySection.offsetHeight - 300;
+
+                // Scrolling down - cards shrink and nav slides up
+                if (scrollY > triggerPoint && !isNavVisible && scrollDirection === 'down') {
+                    if (!animationInProgress) {
+                        animationInProgress = true;
+
+                        // First shrink the cards
+                        journeyItems.forEach(item => {
+                            item.classList.add('shrinking');
+                        });
+
+                        // Then slide up the nav after a short delay
+                        setTimeout(() => {
+                            stickyNav.classList.remove('sliding-down');
+                            stickyNav.classList.add('visible', 'sliding-up');
+                            isNavVisible = true;
+
+                            setTimeout(() => {
+                                animationInProgress = false;
+                            }, 600);
+                        }, 300);
+                    }
+                }
+                // Scrolling up - nav slides down and cards return
+                else if (scrollY <= triggerPoint && isNavVisible && scrollDirection === 'up') {
+                    if (!animationInProgress) {
+                        animationInProgress = true;
+
+                        // First slide down the nav
+                        stickyNav.classList.remove('sliding-up');
+                        stickyNav.classList.add('sliding-down');
+
+                        setTimeout(() => {
+                            stickyNav.classList.remove('visible', 'sliding-down');
+                            isNavVisible = false;
+
+                            // Then restore the cards
+                            journeyItems.forEach(item => {
+                                item.classList.remove('shrinking');
+                            });
+
+                            setTimeout(() => {
+                                animationInProgress = false;
+                            }, 600);
+                        }, 600);
+                    }
+                }
+            }
+
+            // Update active state
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 250) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-section') === current) {
+                    item.classList.add('active');
+                }
+            });
+
+            lastScrollY = scrollY;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateNav);
+                ticking = true;
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = stickyNav.classList.contains('visible') ? 200 : 100;
+                    window.scrollTo({
+                        top: target.offsetTop - offset,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        updateNav();
+    </script>
+</body>
+</html>
